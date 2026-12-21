@@ -33,6 +33,9 @@
     if (Test-Path $exe) { Move-Item $exe (Join-Path $bin "vvvv-cli.old-$([DateTime]::UtcNow.Ticks).exe") }
     Move-Item "$exe.download" $exe
 
+    # vvvv-cli says what it does on stderr. With 'Stop', Windows PowerShell 5.1 turns each such line into a terminating error
+    # when the caller captures the output (2>&1); its exit code says whether it worked.
+    $ErrorActionPreference = 'Continue'
     & $exe install
     $installed = $LASTEXITCODE
     # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with.
