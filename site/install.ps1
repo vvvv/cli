@@ -23,9 +23,12 @@
     $exe = Join-Path $bin 'vvvv-cli.exe'
     New-Item -ItemType Directory -Force $bin | Out-Null
 
+    # Windows PowerShell 5.1 ignores HTTPS_PROXY, the proxy a sandbox gives its programs; vvvv-cli itself honours it.
+    $proxy = if ($env:HTTPS_PROXY) { @{ Proxy = $env:HTTPS_PROXY } } else { @{} }
+
     Write-Host "Downloading vvvv-cli for $arch ..."
     # Downloaded beside its place and renamed when complete: a broken download never stands as vvvv-cli.exe.
-    Invoke-WebRequest $source -OutFile "$exe.download" -UseBasicParsing
+    Invoke-WebRequest $source -OutFile "$exe.download" -UseBasicParsing @proxy
     # A vvvv-cli that runs (a command of another shell) cannot be overwritten, but it can be renamed: self-install removes it later.
     if (Test-Path $exe) { Move-Item $exe (Join-Path $bin "vvvv-cli.old-$([DateTime]::UtcNow.Ticks).exe") }
     Move-Item "$exe.download" $exe
