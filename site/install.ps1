@@ -26,13 +26,14 @@
     Write-Host "Downloading vvvv-cli for $arch ..."
     # Downloaded beside its place and renamed when complete: a broken download never stands as vvvv-cli.exe.
     Invoke-WebRequest $source -OutFile "$exe.download" -UseBasicParsing
-    # A vvvv-cli that runs (an agent's MCP server) cannot be overwritten, but it can be renamed: self-install removes it later.
+    # A vvvv-cli that runs (a command of another shell) cannot be overwritten, but it can be renamed: self-install removes it later.
     if (Test-Path $exe) { Move-Item $exe (Join-Path $bin "vvvv-cli.old-$([DateTime]::UtcNow.Ticks).exe") }
     Move-Item "$exe.download" $exe
 
     & $exe install
     $installed = $LASTEXITCODE
-    # Last: it puts vvvv-cli into the PATH and ends with the next step, which people and agents alike read last.
+    # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with, which people and agents
+    # alike read last. It informs and asks the agent to change nothing: what an agent keeps, its user decides (index.html).
     & $exe self-install
     if ($LASTEXITCODE) { throw "vvvv-cli self-install failed ($LASTEXITCODE)." }
     if ($installed) { throw "vvvv-cli is installed, but getting a vvvv failed ($installed): what vvvv-cli install said is above." }

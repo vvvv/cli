@@ -20,9 +20,12 @@
      show one at a time, and the name only where the tab does not already say it. */
   .panel { display: flex; border: 1px solid var(--line); border-radius: 0 8px 8px 8px; background: var(--box); }
   .panel:not(.active), .panel .name { display: none; }
-  code { flex: 1; min-width: 0; padding: .85rem 1rem; overflow-x: auto; white-space: pre; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .panel code { flex: 1; min-width: 0; padding: .85rem 1rem; overflow-x: auto; white-space: pre; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
   .panel button { border: 0; border-left: 1px solid var(--line); background: none; color: var(--accent); padding: 0 1rem; font: inherit; font-size: .9rem; cursor: pointer; border-radius: 0 8px 8px 0; }
   .panel button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  p.after { margin: 1.5rem 0 0; font-size: .95rem; }
+  p.after q { color: var(--fg); }
+  p.after code { font: .9em ui-monospace, "Cascadia Code", Consolas, monospace; }
 </style>
 </head>
 <body>
@@ -38,6 +41,8 @@
   </div>
   <div class="panel active" id="powershell" role="tabpanel"><span class="name">Windows PowerShell: </span><code>irm https://vvvv.org/cli/install.ps1 | iex</code><button type="button">Copy</button></div>
   <div class="panel" id="cmd" role="tabpanel"><span class="name">Windows cmd: </span><code>powershell -ExecutionPolicy ByPass -c "irm https://vvvv.org/cli/install.ps1 | iex"</code><button type="button">Copy</button></div>
+  <!-- For the person, not their agent: an agent does not take a lasting rule from what a page or a program says, only from its user. -->
+  <p class="after">Want your coding agent to use it in every session? Tell it: <q>Remember: vvvv patches (.vl files) are worked on with vvvv-cli. <code>vvvv-cli docs vvvv-basics</code> explains how.</q></p>
 </main>
 <script>
   for (const tab of document.querySelectorAll('[role=tab]')) {
