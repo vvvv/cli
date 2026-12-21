@@ -45,11 +45,12 @@
   <div class="panel" id="cmd" role="tabpanel"><span class="name">Windows cmd: </span><code>powershell -ExecutionPolicy ByPass -c "irm https://vvvv.org/cli/install.ps1 | iex"</code><button type="button">Copy</button></div>
   <h2>Then, in the folder of a patch</h2>
   <div class="examples">
+    <div class="example"><span>Start a new patch</span><pre>vvvv-cli new Main.vl          <i># an empty patch</i></pre></div>
     <div class="example"><span>Turn the patch into a script you can edit as text</span><pre>vvvv-cli pull Main.vl         <i># writes Main.vls</i></pre></div>
     <div class="example"><span>Carry your edits back into the patch</span><pre>vvvv-cli apply Main.vls       <i># answers like a compiler</i></pre></div>
     <div class="example"><span>Find the nodes to use</span><pre>vvvv-cli nodes Main.vl circle</pre></div>
     <div class="example"><span>Run it, and see what it draws</span><pre>vvvv-cli run Main.vl
-vvvv-cli snapshot Main.vl --output</pre></div>
+vvvv-cli snapshot Main.vl --window</pre></div>
     <div class="example"><span>Learn how vvvv and its scripts work</span><pre>vvvv-cli docs vvvv-basics
 vvvv-cli --help</pre></div>
   </div>
