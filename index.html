@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vvvv-cli</title>
+<meta name="description" content="Work on vvvv patches from the command line. Install vvvv-cli with one line.">
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #5f6368; --bg: #fff; --box: #f3f3f5; --line: #d8d8dc; --accent: #0b6bcb; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececf0; --muted: #a0a3a8; --bg: #16171a; --box: #222328; --line: #34363c; --accent: #6cb0ff; } }
+  body { margin: 0; padding: 0 1.25rem; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; align-content: center; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
+  p { color: var(--muted); margin: 0 0 2rem; }
+  a { color: var(--accent); }
+  [role=tablist] { display: flex; gap: .25rem; }
+  [role=tab] { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; background: none; color: var(--muted); padding: .4rem .9rem; font: inherit; font-size: .9rem; cursor: pointer; }
+  [role=tab][aria-selected=true] { border-color: var(--line); background: var(--box); color: var(--fg); }
+  /* Both lines are text of the page, each with its name, so that a tool which reads the page as text finds both; the tabs
+     show one at a time, and the name only where the tab does not already say it. */
+  .panel { display: flex; border: 1px solid var(--line); border-radius: 0 8px 8px 8px; background: var(--box); }
+  .panel:not(.active), .panel .name { display: none; }
+  code { flex: 1; min-width: 0; padding: .85rem 1rem; overflow-x: auto; white-space: pre; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .panel button { border: 0; border-left: 1px solid var(--line); background: none; color: var(--accent); padding: 0 1rem; font: inherit; font-size: .9rem; cursor: pointer; border-radius: 0 8px 8px 0; }
+  .panel button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>vvvv-cli</h1>
+  <p>Work on <a href="https://vvvv.org">vvvv</a> patches from the command line.</p>
+  <div role="tablist" aria-label="Shell">
+    <button role="tab" aria-selected="true" aria-controls="powershell">Windows PowerShell</button>
+    <button role="tab" aria-selected="false" aria-controls="cmd">Windows cmd</button>
+  </div>
+  <div class="panel active" id="powershell" role="tabpanel"><span class="name">Windows PowerShell: </span><code>irm https://vvvv.github.io/cli/install.ps1 | iex</code><button type="button">Copy</button></div>
+  <div class="panel" id="cmd" role="tabpanel"><span class="name">Windows cmd: </span><code>powershell -ExecutionPolicy ByPass -c "irm https://vvvv.github.io/cli/install.ps1 | iex"</code><button type="button">Copy</button></div>
+</main>
+<script>
+  for (const tab of document.querySelectorAll('[role=tab]')) {
+    tab.addEventListener('click', () => {
+      for (const other of document.querySelectorAll('[role=tab]')) {
+        other.setAttribute('aria-selected', other === tab);
+        document.getElementById(other.getAttribute('aria-controls')).classList.toggle('active', other === tab);
+      }
+    });
+  }
+  for (const button of document.querySelectorAll('.panel button')) {
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+      button.textContent = 'Copied';
+      setTimeout(() => (button.textContent = 'Copy'), 1500);
+    });
+  }
+</script>
+</body>
+</html>
