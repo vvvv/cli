@@ -6,9 +6,10 @@
 <title>vvvv-cli</title>
 <meta name="description" content="Work on vvvv patches from the command line. Install vvvv-cli with one line.">
 <style>
-  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #5f6368; --bg: #fff; --box: #f3f3f5; --line: #d8d8dc; --accent: #0b6bcb; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ececf0; --muted: #a0a3a8; --bg: #16171a; --box: #222328; --line: #34363c; --accent: #6cb0ff; } }
+  :root { color-scheme: dark; --fg: #ececf0; --muted: #a0a3a8; --bg: #141414FF; --box: #222328; --line: #34363c; --accent: #6cb0ff; }
   body { margin: 0; padding: 0 1.25rem; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; align-content: center; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .logo { display: block; width: fit-content; margin-bottom: 1rem; }
+  .logo img { display: block; }
   h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
   p { color: var(--muted); margin: 0 0 2rem; }
   a { color: var(--accent); }
@@ -26,6 +27,9 @@
 </head>
 <body>
 <main>
+  <a class="logo" href="https://vvvv.org">
+    <img src="vvvvquad.svg" width="120" height="120" alt="vvvv homepage">
+  </a>
   <h1>vvvv-cli</h1>
   <p>Work on <a href="https://vvvv.org">vvvv</a> patches from the command line.</p>
   <div role="tablist" aria-label="Shell">
