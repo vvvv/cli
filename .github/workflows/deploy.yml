@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # As The Gray Book deploys. The action is pinned to the commit of its tag v1.0: it is handed the private key.
       - name: SFTP Deploy
@@ -30,4 +30,4 @@ jobs:
           server: 116.203.112.144
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
           local_path: ./site/*
-          remote_path: vvvv.org/cli
+          remote_path: vvvv.org/public/cli
