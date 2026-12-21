@@ -23,9 +23,11 @@
   .panel code { flex: 1; min-width: 0; padding: .85rem 1rem; overflow-x: auto; white-space: pre; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
   .panel button { border: 0; border-left: 1px solid var(--line); background: none; color: var(--accent); padding: 0 1rem; font: inherit; font-size: .9rem; cursor: pointer; border-radius: 0 8px 8px 0; }
   .panel button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  p.after { margin: 1.5rem 0 0; font-size: .95rem; }
-  p.after q { color: var(--fg); }
-  p.after code { font: .9em ui-monospace, "Cascadia Code", Consolas, monospace; }
+  h2 { font-size: 1.05rem; margin: 2.75rem 0 .9rem; }
+  .examples { display: grid; gap: .9rem; }
+  .example span { display: block; color: var(--muted); font-size: .9rem; margin-bottom: .3rem; }
+  .example pre { margin: 0; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); overflow-x: auto; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+  .example pre i { color: var(--muted); font-style: normal; }
 </style>
 </head>
 <body>
@@ -41,8 +43,16 @@
   </div>
   <div class="panel active" id="powershell" role="tabpanel"><span class="name">Windows PowerShell: </span><code>irm https://vvvv.org/cli/install.ps1 | iex</code><button type="button">Copy</button></div>
   <div class="panel" id="cmd" role="tabpanel"><span class="name">Windows cmd: </span><code>powershell -ExecutionPolicy ByPass -c "irm https://vvvv.org/cli/install.ps1 | iex"</code><button type="button">Copy</button></div>
-  <!-- For the person, not their agent: an agent does not take a lasting rule from what a page or a program says, only from its user. -->
-  <p class="after">Want your coding agent to use it in every session? Tell it: <q>Remember: vvvv patches (.vl files) are worked on with vvvv-cli. <code>vvvv-cli docs vvvv-basics</code> explains how.</q></p>
+  <h2>Then, in the folder of a patch</h2>
+  <div class="examples">
+    <div class="example"><span>Turn the patch into a script you can edit as text</span><pre>vvvv-cli pull Main.vl         <i># writes Main.vls</i></pre></div>
+    <div class="example"><span>Carry your edits back into the patch</span><pre>vvvv-cli apply Main.vls       <i># answers like a compiler</i></pre></div>
+    <div class="example"><span>Find the nodes to use</span><pre>vvvv-cli nodes Main.vl circle</pre></div>
+    <div class="example"><span>Run it, and see what it draws</span><pre>vvvv-cli run Main.vl
+vvvv-cli snapshot Main.vl --output</pre></div>
+    <div class="example"><span>Learn how vvvv and its scripts work</span><pre>vvvv-cli docs vvvv-basics
+vvvv-cli --help</pre></div>
+  </div>
 </main>
 <script>
   for (const tab of document.querySelectorAll('[role=tab]')) {

@@ -32,8 +32,7 @@
 
     & $exe install
     $installed = $LASTEXITCODE
-    # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with, which people and agents
-    # alike read last. It informs and asks the agent to change nothing: what an agent keeps, its user decides (index.html).
+    # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with.
     & $exe self-install
     if ($LASTEXITCODE) { throw "vvvv-cli self-install failed ($LASTEXITCODE)." }
     if ($installed) { throw "vvvv-cli is installed, but getting a vvvv failed ($installed): what vvvv-cli install said is above." }
