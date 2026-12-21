@@ -1,7 +1,7 @@
 # Installs vvvv-cli, to work on vvvv patches from the command line, and a vvvv it works with.
 #
-#   irm https://vvvv.github.io/cli/install.ps1 | iex                                            (PowerShell)
-#   powershell -ExecutionPolicy ByPass -c "irm https://vvvv.github.io/cli/install.ps1 | iex"    (cmd)
+#   irm https://vvvv.org/cli/install.ps1 | iex                                            (PowerShell)
+#   powershell -ExecutionPolicy ByPass -c "irm https://vvvv.org/cli/install.ps1 | iex"    (cmd)
 #
 # vvvv-cli goes to %LOCALAPPDATA%\vvvv\bin, a folder only it writes, and that folder into the user's PATH. Nothing runs from
 # a temporary folder. `vvvv-cli install` gets the newest vvvv this vvvv-cli works with. Windows on x64 or arm64.
