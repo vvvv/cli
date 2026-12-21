@@ -1,0 +1,33 @@
+# Uploads site/ to https://vvvv.org/cli/: the landing page and install.ps1, which its one line runs.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time; a newer push waits for the one that runs.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # As The Gray Book deploys. The action is pinned to the commit of its tag v1.0: it is handed the private key.
+      - name: SFTP Deploy
+        uses: wlixcc/SFTP-Deploy-Action@fe288f8e0f466f9567fb3e54434b41800cc7b880 # v1.0
+        with:
+          username: vvvv
+          server: 116.203.112.144
+          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+          local_path: ./site/*
+          remote_path: vvvv.org/public/cli
