@@ -41,5 +41,7 @@
     # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with.
     & $exe self-install
     if ($LASTEXITCODE) { throw "vvvv-cli self-install failed ($LASTEXITCODE)." }
+    # The user's PATH reaches only programs started from now on; this PowerShell, which ran the line, finds vvvv-cli at once.
+    if (($env:Path -split ';') -notcontains $bin) { $env:Path = "$bin;$env:Path" }
     if ($installed) { throw "vvvv-cli is installed, but getting a vvvv failed ($installed): what vvvv-cli install said is above." }
 }
