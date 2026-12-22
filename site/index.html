@@ -46,8 +46,8 @@
   <h2>Then, in the folder of a patch</h2>
   <div class="examples">
     <div class="example"><span>Start a new patch</span><pre>vvvv-cli new Main.vl          <i># an empty patch</i></pre></div>
-    <div class="example"><span>Turn the patch into a script you can edit as text</span><pre>vvvv-cli pull Main.vl         <i># writes Main.vls</i></pre></div>
-    <div class="example"><span>Carry your edits back into the patch</span><pre>vvvv-cli apply Main.vls       <i># answers like a compiler</i></pre></div>
+    <div class="example"><span>Turn the patch into a script you can edit as text</span><pre>vvvv-cli pull Main.vl         <i># writes .vvvv\work\Main.vls</i></pre></div>
+    <div class="example"><span>Carry your edits back into the patch</span><pre>vvvv-cli apply Main.vl        <i># answers like a compiler, and says where the change went</i></pre></div>
     <div class="example"><span>Find the nodes to use</span><pre>vvvv-cli nodes Main.vl circle</pre></div>
     <div class="example"><span>Run it, and see what it draws</span><pre>vvvv-cli run Main.vl
 vvvv-cli snapshot Main.vl --window   <i># says where the picture is</i></pre></div>
