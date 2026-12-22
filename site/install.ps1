@@ -38,7 +38,7 @@
     $ErrorActionPreference = 'Continue'
     & $exe install
     $installed = $LASTEXITCODE
-    # Last: it puts vvvv-cli into the PATH and ends with what vvvv-cli is and the command to start with.
+    # Last: it puts vvvv-cli into the user's PATH and ends with one line: the version, the vvvv it works with, the commands to start with.
     & $exe self-install
     if ($LASTEXITCODE) { throw "vvvv-cli self-install failed ($LASTEXITCODE)." }
     # The user's PATH reaches only programs started from now on; this PowerShell, which ran the line, finds vvvv-cli at once.
