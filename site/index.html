@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vvvv-cli</title>
+<title>vvvv command line tool</title>
 <meta name="description" content="Work on vvvv patches from the command line. Install vvvv-cli with one line.">
 <style>
   :root { color-scheme: dark; --fg: #ececf0; --muted: #a0a3a8; --bg: #141414FF; --box: #222328; --line: #34363c; --accent: #6cb0ff; }
-  body { margin: 0; padding: 0 1.25rem; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; align-content: center; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html { scrollbar-gutter: stable; }
+  body { margin: 0; padding: 10vh 1.25rem 3rem; box-sizing: border-box; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; align-content: start; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .logo { display: block; width: fit-content; margin-bottom: 1rem; }
   .logo img { display: block; }
-  h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
   p { color: var(--muted); margin: 0 0 2rem; }
   a { color: var(--accent); }
   [role=tablist] { display: flex; gap: .25rem; }
@@ -23,8 +23,10 @@
   .panel code { flex: 1; min-width: 0; padding: .85rem 1rem; overflow-x: auto; white-space: pre; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
   .panel button { border: 0; border-left: 1px solid var(--line); background: none; color: var(--accent); padding: 0 1rem; font: inherit; font-size: .9rem; cursor: pointer; border-radius: 0 8px 8px 0; }
   .panel button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  h2 { font-size: 1.05rem; margin: 2.75rem 0 .9rem; }
-  .examples { display: grid; gap: .9rem; }
+  .help { margin: 2rem 0; }
+  summary { width: fit-content; font-weight: 600; cursor: pointer; }
+  details p { margin: .9rem 0; }
+  .examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
   .example span { display: block; color: var(--muted); font-size: .9rem; margin-bottom: .3rem; }
   .example pre { margin: 0; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); overflow-x: auto; font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
   .example pre i { color: var(--muted); font-style: normal; }
@@ -35,7 +37,6 @@
   <a class="logo" href="https://vvvv.org">
     <img src="vvvvquad.svg" width="120" height="120" alt="vvvv homepage">
   </a>
-  <h1>vvvv-cli</h1>
   <p>Work on <a href="https://vvvv.org">vvvv</a> patches from the command line.</p>
   <div role="tablist" aria-label="Shell">
     <button role="tab" aria-selected="true" aria-controls="powershell">Windows PowerShell</button>
@@ -43,7 +44,11 @@
   </div>
   <div class="panel active" id="powershell" role="tabpanel"><span class="name">Windows PowerShell: </span><code>irm https://vvvv.org/cli/install.ps1 | iex</code><button type="button">Copy</button></div>
   <div class="panel" id="cmd" role="tabpanel"><span class="name">Windows cmd: </span><code>powershell -ExecutionPolicy ByPass -c "irm https://vvvv.org/cli/install.ps1 | iex"</code><button type="button">Copy</button></div>
-  <h2>Then, in the folder of a patch</h2>
+  <div class="help example"><span>Learn how vvvv and its command line tool work</span><pre>vvvv-cli docs vvvv-basics
+vvvv-cli --help</pre></div>
+  <details>
+  <summary>For example, if you want to create a patch, do this:</summary>
+  <p>In the folder of the patch</p>
   <div class="examples">
     <div class="example"><span>Start a new patch</span><pre>vvvv-cli new Main.vl          <i># an empty patch</i></pre></div>
     <div class="example"><span>Turn the patch into a script you can edit as text</span><pre>vvvv-cli pull Main.vl         <i># writes .vvvv\work\Main.vls</i></pre></div>
@@ -51,9 +56,8 @@
     <div class="example"><span>Find the nodes to use</span><pre>vvvv-cli nodes Main.vl circle</pre></div>
     <div class="example"><span>Run it, and see what it draws</span><pre>vvvv-cli run Main.vl
 vvvv-cli snapshot Main.vl --window   <i># says where the picture is</i></pre></div>
-    <div class="example"><span>Learn how vvvv and its scripts work</span><pre>vvvv-cli docs vvvv-basics
-vvvv-cli --help</pre></div>
   </div>
+  </details>
 </main>
 <script>
   for (const tab of document.querySelectorAll('[role=tab]')) {
